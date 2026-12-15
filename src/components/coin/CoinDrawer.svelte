@@ -3,7 +3,7 @@
   import { fly, fade } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
   import { X, BellPlus, Plus, Pencil, Info } from '@lucide/svelte';
-  import CoinIcon from '../CoinIcon.svelte';
+  import MiniCoin from '../three/MiniCoin.svelte';
   import FlashPrice from '../FlashPrice.svelte';
   import ChangePill from '../ChangePill.svelte';
   import StarButton from '../StarButton.svelte';
@@ -84,11 +84,11 @@
 <svelte:window {onkeydown} />
 
 <div class="fixed inset-0 z-40" role="presentation">
-  <button type="button" tabindex="-1" class="absolute inset-0 cursor-default bg-black/45 backdrop-blur-[2px]" aria-label="Close details" onclick={() => router.closeCoin()} transition:fade={{ duration: dur(220) }}></button>
+  <button type="button" tabindex="-1" class="absolute inset-0 cursor-default bg-black/55" aria-label="Close details" onclick={() => router.closeCoin()} transition:fade={{ duration: dur(220) }}></button>
   <div
     bind:this={panel}
     tabindex="-1"
-    class="absolute inset-x-0 bottom-0 flex max-h-[94dvh] flex-col overflow-hidden rounded-t-3xl border border-line bg-surface shadow-2xl outline-none md:inset-y-0 md:right-0 md:left-auto md:max-h-none md:w-[560px] md:rounded-none md:rounded-l-3xl"
+    class="absolute inset-x-0 bottom-0 flex max-h-[94dvh] flex-col overflow-hidden rounded-t-3xl border border-line bg-surface shadow-2xl outline-none dark:border-line-strong dark:shadow-[0_0_80px_-30px_rgb(200_255_61/0.5)] md:inset-y-0 md:right-0 md:left-auto md:max-h-none md:w-[560px] md:rounded-none md:rounded-l-3xl"
     aria-labelledby="coin-title"
     role="dialog"
     aria-modal="true"
@@ -97,12 +97,14 @@
   >
     <div class="mx-auto mt-2.5 h-1 w-10 rounded-full bg-line-strong md:hidden" aria-hidden="true"></div>
     <header class="flex items-center gap-3 border-b border-line px-5 py-4 sm:px-6">
-      <CoinIcon id={coin.id} symbol={coin.symbol} image={coin.image} size={42} />
+      {#key coin.id}
+        <MiniCoin id={coin.id} symbol={coin.symbol} image={coin.image} size={52} />
+      {/key}
       <div class="min-w-0 flex-1">
-        <h2 id="coin-title" class="truncate text-lg font-bold tracking-tight">{coin.name}</h2>
+        <h2 id="coin-title" class="truncate text-xl font-bold tracking-tight">{coin.name}</h2>
         <p class="flex items-center gap-2 text-xs text-muted">
-          <span class="rounded-md bg-surface-2 px-1.5 py-0.5 font-semibold uppercase">{coin.symbol}</span>
-          Rank #{coin.market_cap_rank}
+          <span class="num rounded bg-accent px-1.5 py-0.5 font-bold text-on-accent uppercase">{coin.symbol}</span>
+          <span class="num">RANK #{coin.market_cap_rank}</span>
         </p>
       </div>
       <StarButton coinId={coin.id} name={coin.name} size={19} />
@@ -146,7 +148,7 @@
       {#if position && holding}
         <section class="mt-6 rounded-2xl border border-line bg-surface-2/60 p-4" aria-label="Your position">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-semibold">Your position</h3>
+            <h3 class="kicker">Your position</h3>
             <button type="button" class="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-muted hover:bg-surface-3 hover:text-fg" onclick={() => ui.editHolding(holding.id)}>
               <Pencil size={13} /> Edit
             </button>
@@ -164,7 +166,7 @@
       {/if}
 
       <section class="mt-6" aria-label="Key statistics">
-        <h3 class="text-sm font-semibold">Key stats</h3>
+        <h3 class="kicker">Key stats</h3>
         <div class="mt-3 rounded-2xl border border-line p-4">
           <div class="flex justify-between text-xs text-muted"><span>24h low</span><span>24h high</span></div>
           <div class="relative mt-2 h-1.5 rounded-full bg-gradient-to-r from-loss/60 via-warn/50 to-gain/60">

@@ -8,7 +8,7 @@
 </script>
 
 <nav
-  class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
+  class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
   aria-label="Main"
 >
   <div class="mx-auto grid h-16 max-w-md grid-cols-4 items-center px-2">

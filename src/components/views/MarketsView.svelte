@@ -68,8 +68,9 @@
 </script>
 
 <div class="mb-6" in:fly={enter(0)}>
-  <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Markets</h1>
-  <p class="mt-1 text-sm text-muted">Top 20 coins by market cap. Star a coin to add it to your watchlist.</p>
+  <p class="kicker flex items-center gap-2"><span class="text-accent-ink">&gt;</span> markets // spot · usd<span class="cursor-blink text-accent-ink">_</span></p>
+  <h1 class="h-page mt-2 text-[44px] uppercase sm:text-7xl">Markets</h1>
+  <p class="mt-3 max-w-xl text-sm text-muted">Top 20 coins by market cap. Star a coin to add it to your watchlist.</p>
 </div>
 
 <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center" in:fly={enter(1)}>

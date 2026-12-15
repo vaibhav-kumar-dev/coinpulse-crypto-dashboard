@@ -41,8 +41,9 @@
 </script>
 
 <div class="mb-6" in:fly={enter(0)}>
-  <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Price alerts</h1>
-  <p class="mt-1 text-sm text-muted">Stored in this browser. An alert turns to “Triggered” when the price crosses your target.</p>
+  <p class="kicker flex items-center gap-2"><span class="text-accent-ink">&gt;</span> alerts // price triggers<span class="cursor-blink text-accent-ink">_</span></p>
+  <h1 class="h-page mt-2 text-[44px] uppercase sm:text-7xl">Price alerts</h1>
+  <p class="mt-3 max-w-xl text-sm text-muted">Stored in this browser. An alert turns to “Triggered” when the price crosses your target.</p>
 </div>
 
 {#if market.loading}
@@ -54,7 +55,7 @@
     </div>
     <section class="card overflow-hidden lg:col-span-7" in:fly={enter(2)} aria-labelledby="alert-list-title">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line p-4 sm:px-5">
-        <h2 id="alert-list-title" class="font-semibold tracking-tight">Your alerts</h2>
+        <h2 id="alert-list-title" class="h-term">Your alerts</h2>
         <div class="relative grid grid-cols-3 rounded-xl bg-surface-2 p-1 text-xs font-semibold" role="tablist" aria-label="Filter alerts">
           <span
             class="absolute top-1 bottom-1 left-1 w-[calc((100%-8px)/3)] rounded-lg bg-surface shadow-sm transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] dark:bg-surface-3"

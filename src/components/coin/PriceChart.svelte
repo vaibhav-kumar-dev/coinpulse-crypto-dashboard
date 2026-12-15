@@ -14,8 +14,8 @@
 
   const palette = $derived(
     theme.isDark
-      ? { text: '#97a39f', grid: 'rgba(255,255,255,0.05)', cross: 'rgba(255,255,255,0.25)', gain: '#3ddc97', loss: '#ff5c7a', label: '#1a1f23' }
-      : { text: '#5a6762', grid: 'rgba(11,15,14,0.06)', cross: 'rgba(11,15,14,0.3)', gain: '#059669', loss: '#e11d48', label: '#0b0f0e' },
+      ? { text: '#93a79c', grid: 'rgba(190,255,120,0.06)', cross: 'rgba(200,255,61,0.35)', gain: '#42f5a1', loss: '#ff4f72', label: '#161e1a' }
+      : { text: '#4c5146', grid: 'rgba(26,28,20,0.07)', cross: 'rgba(26,28,20,0.35)', gain: '#0b7f48', loss: '#cf2340', label: '#12140f' },
   );
 
   const up = $derived(points.length > 1 && points[points.length - 1][1] >= points[0][1]);
@@ -36,7 +36,7 @@
     if (!el) return;
     chart = createChart(el, {
       autoSize: true,
-      layout: { background: { type: ColorType.Solid, color: 'transparent' }, textColor: palette.text, fontFamily: getComputedStyle(document.body).fontFamily, fontSize: 11 },
+      layout: { background: { type: ColorType.Solid, color: 'transparent' }, textColor: palette.text, fontFamily: '"JetBrains Mono Variable", ui-monospace, monospace', fontSize: 11 },
       grid: { vertLines: { visible: false }, horzLines: { color: palette.grid } },
       rightPriceScale: { borderVisible: false, scaleMargins: { top: 0.12, bottom: 0.08 } },
       timeScale: { borderVisible: false, timeVisible: true, secondsVisible: false, fixLeftEdge: true, fixRightEdge: true },

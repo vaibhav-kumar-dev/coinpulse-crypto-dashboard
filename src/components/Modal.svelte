@@ -63,7 +63,7 @@
 <div class="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="presentation">
   <button
     type="button"
-    class="absolute inset-0 cursor-default bg-black/50 backdrop-blur-sm"
+    class="absolute inset-0 cursor-default bg-black/55"
     aria-label="Close dialog"
     tabindex="-1"
     onclick={onclose}

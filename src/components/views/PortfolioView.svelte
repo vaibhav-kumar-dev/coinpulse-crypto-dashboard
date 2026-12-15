@@ -1,7 +1,8 @@
 <script lang="ts">
   import { fly } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
-  import SummaryCard from '../portfolio/SummaryCard.svelte';
+  import HeroPanel from '../portfolio/HeroPanel.svelte';
+  import PerformanceCard from '../portfolio/PerformanceCard.svelte';
   import AllocationCard from '../portfolio/AllocationCard.svelte';
   import HoldingsCard from '../portfolio/HoldingsCard.svelte';
   import WatchlistCard from '../portfolio/WatchlistCard.svelte';
@@ -19,11 +20,8 @@
   const enter = (i: number) => ({ y: 18, duration: dur(520), delay: dur(i * 80), easing: cubicOut });
 </script>
 
-<div class="mb-6 flex flex-wrap items-end justify-between gap-2" in:fly={enter(0)}>
-  <div>
-    <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Portfolio</h1>
-    <p class="mt-1 text-sm text-muted">Your crypto positions at a glance, priced in USD.</p>
-  </div>
+<div in:fly={enter(0)}>
+  <HeroPanel {summary} {positions} />
 </div>
 
 {#if market.loading}
@@ -31,7 +29,7 @@
 {:else}
   <div class="grid gap-4 lg:grid-cols-12">
     <div class="lg:col-span-8" in:fly={enter(1)}>
-      <SummaryCard {summary} {positions} {history} updatedAt={market.updatedAt} />
+      <PerformanceCard {history} updatedAt={market.updatedAt} />
     </div>
     <div class="lg:col-span-4" in:fly={enter(2)}>
       <AllocationCard {positions} total={summary.value} />

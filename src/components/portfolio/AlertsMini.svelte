@@ -18,7 +18,7 @@
 
 <section class="card flex h-full flex-col" aria-labelledby="alerts-mini-title">
   <div class="flex items-center justify-between p-5 pb-2 sm:p-6 sm:pb-3">
-    <h2 id="alerts-mini-title" class="flex items-center gap-2 font-semibold tracking-tight"><Bell size={17} class="text-cyan" /> Price alerts</h2>
+    <h2 id="alerts-mini-title" class="h-term flex items-center gap-2"><Bell size={17} class="text-cyan" /> Price alerts</h2>
     <a href="#/alerts" class="inline-flex items-center gap-1 rounded-lg text-sm font-semibold text-muted hover:text-fg">Manage <ArrowRight size={15} /></a>
   </div>
   {#if rows.length === 0}

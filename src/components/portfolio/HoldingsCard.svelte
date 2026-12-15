@@ -55,7 +55,7 @@
 <section class="card overflow-hidden" aria-labelledby="holdings-title">
   <div class="flex items-center justify-between gap-3 p-5 pb-3 sm:p-6 sm:pb-4">
     <div>
-      <h2 id="holdings-title" class="font-semibold tracking-tight">Holdings</h2>
+      <h2 id="holdings-title" class="h-term">Holdings</h2>
       <p class="text-sm text-muted">Tap a coin for its chart and stats</p>
     </div>
     <button

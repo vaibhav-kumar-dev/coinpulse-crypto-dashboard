@@ -65,7 +65,7 @@
 
 <section class="card flex h-full flex-col p-5 sm:p-6" aria-labelledby="alloc-title">
   <div class="flex items-center justify-between">
-    <h2 id="alloc-title" class="flex items-center gap-2 font-semibold tracking-tight"><ChartPie size={17} class="text-muted" /> Allocation</h2>
+    <h2 id="alloc-title" class="h-term flex items-center gap-2"><ChartPie size={17} class="text-muted" /> Allocation</h2>
     <span class="text-xs text-faint">{positions.length} assets</span>
   </div>
 

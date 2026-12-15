@@ -59,7 +59,7 @@
 </script>
 
 <form class="card p-5 sm:p-6" onsubmit={submit} novalidate aria-labelledby="new-alert-title">
-  <h2 id="new-alert-title" class="flex items-center gap-2 font-semibold tracking-tight"><BellPlus size={17} class="text-cyan" /> New price alert</h2>
+  <h2 id="new-alert-title" class="h-term flex items-center gap-2"><BellPlus size={17} class="text-cyan" /> New price alert</h2>
   <p class="mt-1 text-sm text-muted">Alerts are checked on every price update while the app is open.</p>
 
   <div class="mt-5 space-y-4">

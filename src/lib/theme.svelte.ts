@@ -43,7 +43,7 @@ class ThemeStore {
   #apply(): void {
     const root = document.documentElement;
     root.classList.toggle('dark', this.mode === 'dark');
-    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', this.mode === 'dark' ? '#07090a' : '#f4f6f5'));
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', this.mode === 'dark' ? '#040605' : '#f1efe6'));
   }
 }
 

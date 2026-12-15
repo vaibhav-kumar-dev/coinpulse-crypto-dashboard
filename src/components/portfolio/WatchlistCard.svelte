@@ -17,7 +17,7 @@
 
 <section class="card flex h-full flex-col overflow-hidden" aria-labelledby="watch-title">
   <div class="flex items-center justify-between p-5 pb-2 sm:p-6 sm:pb-3">
-    <h2 id="watch-title" class="flex items-center gap-2 font-semibold tracking-tight"><Star size={17} class="text-warn" /> Watchlist</h2>
+    <h2 id="watch-title" class="h-term flex items-center gap-2"><Star size={17} class="text-warn" /> Watchlist</h2>
     <a href="#/markets" class="inline-flex items-center gap-1 rounded-lg text-sm font-semibold text-muted hover:text-fg">All markets <ArrowRight size={15} /></a>
   </div>
   {#if coins.length === 0}
